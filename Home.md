@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="tlpp logo" src="images/tlpp_logo_white.png" width="300px" />
+  <img alt="tlpp logo" src="images/tlpp_logo_white.png" width="150px" />
   <h1 align="center">TLPP DOC</h1>
 </p>
 <p align="center">
