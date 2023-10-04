@@ -133,6 +133,6 @@ Note que aqui não precisamos repetir o EndPoint pois o motor já conseguirá as
 > Veja exemplo no projeto:
 > [src/rest/basic/sample_04_basic_by_function.tlpp](https://github.com/totvs/tlpp-sample-rest-documentation/blob/main/src/rest/basic/sample_04_basic_by_function.tlpp)
 
-#### DESCRIPTION -> ID:i18n
+### DESCRIPTION -> ID:i18n
 
 em construção ...
