@@ -30,7 +30,7 @@ O motor é capaz de capturar as informações adicionadas nas annotations de seu
 
 ##  Início
 
-Se você já criou algum serviço REST do tlppCore sabe que é utilizado o recurso de annotation em TLPP para marcar uma função ou classe como um serviço válido de REST.
+Se você já criou algum serviço REST do tlppCore sabe que é utilizado o recurso de annotation em TLPP para sinalizar uma função ou classe como um serviço válido de REST.
 
 Porém, até hoje só tínhamos utilizado o metadado 'endpoint' para determinar o endpoint do serviço.
 Vejamos o exemplo:
@@ -40,7 +40,7 @@ Vejamos o exemplo:
 user function Exemplo01()
 return oRest:SetResponse("ok")
 ```
-Ou, em sua forma minimalista:
+Ou, de forma simplificada:
 ```c++
 @get("/exemplo01")
 user function Exemplo01()
@@ -78,6 +78,9 @@ paths:
 
 Veja como é simples iniciar nesse processo de documentar suas APIs!
 
+> Veja exemplo no projeto:
+> [src/rest/basic/sample_01_basic.tlpp](https://github.com/totvs/tlpp-sample-rest-documentation/blob/main/src/rest/basic/sample_01_basic.tlpp)
+
 Mas isso seria suficiente para alguém entender como utilizar sua API?
 E para os casos que recebemos parâmetros? QueryString, Header, Body e PathParam?
 E para retornos distintos?
@@ -88,4 +91,48 @@ Sim, há respostas para todas as questões acima e iremos respondê-las nas pró
 
 ## Metadado DESCRIPTION
 
-em construção...
+Como visto acima, podemos informar a descrição do serviço REST através desse MetaDado, mas é somente isso que podemos fazer?
+
+Não, o MetaDado **description** é uma chave coringa nesse processo de documentação, pois através dele podemos indicar que a documentação está definida em uma função específica ou em um arquivo de i18n indicando o ID de captura do texto.
+
+Importante ressaltar que ambos os casos citados acima o retorno precisa ser um texto em formato JSON, mas não se preocupe ainda que mais adiante iremos falar especificamente da sintaxe esperada.
+
+### DESCRIPTION -> function
+
+Para informar que as informações do Serviço REST serão capturadas por uma função TLPP, no MetaDado description colocamos o nome da função entre colchetes, como segue:
+
+```c++
+@Get(endpoint="/exemplo02",description="[U_rest_exemplo02_DOC]")
+user function Exemplo02()
+return oRest:SetResponse("ok")
+```
+
+Notem que em *description* do serviço não foi informado aum texto com a descrição, e sim um nome de uma função entre colchetes.
+
+Dessa forma, o motor identifica que ele precisa executar essa função para obter as informações do serviço.
+
+Mas, então o que devemos implementar nessa função e qual ser retorno?
+
+Abaixo segue a implementação desse exemplo simplificado na qual somente informamos a descrição.
+
+```c++
+user function U_rest_exemplo02_DOC() as character
+
+local cJson := '' as character
+
+TOSTRING cJson#;
+{ ;
+  "description" : "API REST GET de exemplo, responde OK e possui uma breve descrição que foi definida em uma função retornando um JSON"
+}
+
+return cJson
+```
+
+Note que aqui não precisamos repetir o EndPoint pois o motor já conseguirá associar ao endpoint correto.
+
+> Veja exemplo no projeto:
+> [src/rest/basic/sample_04_basic_by_function.tlpp](https://github.com/totvs/tlpp-sample-rest-documentation/blob/main/src/rest/basic/sample_04_basic_by_function.tlpp)
+
+#### DESCRIPTION -> ID:i18n
+
+em construção ...
